@@ -1,18 +1,20 @@
 /**
- * Reach Us Solutions — Website Development Proposal
- * Single source of truth derived verbatim from Reach_Us_Solutions_Website_Development_Proposal.pdf (7 pages).
- * Do not modify meaning, invent services, or add unapproved pricing/guarantees.
+ * Reach Us Solutions — Two-Page Interactive Digital Proposal Data
+ * --------------------------------------------------------------
+ * LATEST UPDATED ACTIVE PRICING:
+ * The proposed rates from Reach Us Business Hub's updated price sheet are
+ * now the active prices displayed throughout the proposal, summary, and PDF.
+ * Services 03, 07, 09, 10 do not have published pricing yet (custom quotation).
  */
 
 export const PROPOSAL_META = {
   brandName: 'Reach Us Solutions',
   parentBrand: 'Reach Us Business Hub',
   division: 'REACH US SOLUTIONS · DIGITAL GROWTH DIVISION',
-  documentTitle: 'Website Development Proposal',
-  pdfPath: 'assets/Reach_Us_Solutions_Website_Development_Proposal.pdf',
-  pdfFilename: 'Reach_Us_Solutions_Website_Development_Proposal.pdf',
+  documentTitle: 'Interactive Digital Service Proposal',
   tagline: 'Technology. Creativity. Strategy.',
-  coverFooter: 'Complete Digital Solutions for Modern Businesses',
+  brochurePdfPath: 'assets/Reach_Us_Solutions_Website_Development_Proposal.pdf',
+  brochurePdfFilename: 'Reach_Us_Solutions_Website_Development_Proposal.pdf',
   websiteDisplay: 'www.reachusbusinesshub.com',
   websiteUrl: 'https://www.reachusbusinesshub.com',
   email: 'info@reachusbusinesshub.com',
@@ -22,258 +24,25 @@ export const PROPOSAL_META = {
   addressLine2: 'KJ Square, Near Karamana Bridge, Thiruvananthapuram 695 040',
 };
 
-export const HERO_CONTENT = {
-  eyebrow: PROPOSAL_META.division,
-  titleParts: {
-    line1: 'Website',
-    line2: 'Development',
-    line3: 'Proposal',
-  },
-  description:
-    "Establish, strengthen and grow your business's online presence, with a team that handles strategy, technology and creative under one roof.",
-  footerTagline: PROPOSAL_META.coverFooter,
-  website: PROPOSAL_META.websiteDisplay,
+export const PAGE_01_COPY = {
+  introHeading: 'Digital Solutions That Move Your Business Forward.',
+  introParagraph1:
+    'Reach Us Solutions is the Digital Growth Division of Reach Us Business Hub. We help businesses establish, strengthen and grow their digital presence through technology, creativity and strategy.',
+  introParagraph2:
+    'From website development to digital marketing and custom software solutions, our team brings everything together under one roof.',
+  tagline: 'Technology. Creativity. Strategy.',
+  selectHeading: 'What Does Your Business Need?',
+  selectSubtext:
+    'Select the services you are interested in. You can choose multiple services, and we will prepare a proposal based on your requirements.',
 };
 
-export const INTRO_CONTENT = {
-  label: '01 · INTRODUCTION',
-  headingLead: 'Your business,',
-  headingAccent: 'ready to be found online.',
-  paragraph1:
-    'Reach Us Solutions is the Digital Growth Division of Reach Us Business Hub. We help businesses establish, strengthen and grow their digital presence through strategy, technology and creative execution.',
-  highlight:
-    'From startups to established enterprises, our team delivers solutions built around measurable business goals.',
-  paragraph2:
-    'Whether you are starting without a website or want to improve the one you have, we begin by understanding your business and what you want your online presence to do for it.',
-  pillars: [
-    {
-      number: '01',
-      title: 'Technology',
-      description: 'Websites, software and hosting built to support the way you work.',
-    },
-    {
-      number: '02',
-      title: 'Creativity',
-      description: 'Branding, design and content that present your business with care.',
-    },
-    {
-      number: '03',
-      title: 'Strategy',
-      description: 'Search and digital marketing to help the right people find you.',
-    },
-    {
-      number: '04',
-      title: 'One team',
-      description: 'End-to-end digital solutions under one roof, from one in-house team.',
-    },
-  ],
-};
-
-export const WHY_WEBSITE_CONTENT = {
-  label: '02 · WHY A WEBSITE MATTERS',
-  headingLead: 'Your website is your',
-  headingAccent: 'always-open front door.',
-  points: [
-    {
-      number: '01',
-      title: 'Be easy to find',
-      description:
-        'Customers, partners and suppliers often search online before they get in touch. A website gives them a place to find you.',
-    },
-    {
-      number: '02',
-      title: 'Build credibility',
-      description:
-        'A clear, professional website helps a new business look established and gives people confidence to enquire.',
-    },
-    {
-      number: '03',
-      title: 'Share what you offer',
-      description:
-        'Present your products, services and contact details in one place that is available whenever people look.',
-    },
-    {
-      number: '04',
-      title: 'Own your presence',
-      description:
-        'Your own domain and business email put your brand in your hands, and give your marketing a home to point to.',
-    },
-    {
-      number: '05',
-      title: 'Grow at your pace',
-      description:
-        'Start with the essentials and add online selling, software or marketing as your business develops.',
-    },
-  ],
-  disclaimer:
-    'Results depend on the business, market and goals. We discuss what is realistic for you once we understand your requirements.',
-};
-
-/**
- * Note: Individual service descriptions are intentionally NOT included,
- * matching the exact source PDF and proposal requirements.
- */
-export const SERVICES_CONTENT = {
-  label: '03 · OUR SERVICES',
-  headingLead: 'Everything your business needs',
-  headingAccent: 'to grow online.',
-  categories: [
-    {
-      id: 'build',
-      tag: 'BUILD · YOUR FOUNDATION',
-      theme: 'dark',
-      items: [
-        { number: '01', name: 'Website Design & Development', featured: true, enquiryValue: 'New Website Development' },
-        { number: '02', name: 'Custom Software Development', featured: false, enquiryValue: 'Custom Software Development' },
-        { number: '03', name: 'E-Commerce Solutions', featured: false, enquiryValue: 'E-Commerce Website' },
-      ],
-    },
-    {
-      id: 'growth',
-      tag: 'GET FOUND · AND GROW',
-      theme: 'ledger',
-      items: [
-        { number: '04', name: 'Search Engine Optimization (SEO)', featured: false, enquiryValue: 'SEO' },
-        { number: '05', name: 'Social Media Marketing', featured: false, enquiryValue: 'Social Media Marketing' },
-        { number: '06', name: 'Performance Marketing (Google & Meta Ads)', featured: true, enquiryValue: 'Google & Meta Ads' },
-      ],
-    },
-    {
-      id: 'brand',
-      tag: 'BRAND · AND CONTENT',
-      theme: 'cream',
-      items: [
-        { number: '07', name: 'Branding & Creative Design', featured: false, enquiryValue: 'Branding & Creative Design' },
-        { number: '08', name: 'Content Creation & Video Marketing', featured: false, enquiryValue: 'Content Creation & Video Marketing' },
-        { number: '09', name: 'Personal Branding Strategy', featured: true, enquiryValue: 'Personal Branding' },
-      ],
-    },
-    {
-      id: 'essentials',
-      tag: 'ONLINE · ESSENTIALS',
-      theme: 'outlined',
-      items: [
-        { number: '10', name: 'Web Hosting, Domain & Business Email Solutions', featured: true, enquiryValue: 'Domain, Hosting & Business Email' },
-      ],
-    },
-  ],
-};
-
-export const APPROACH_CONTENT = {
-  label: '04 · OUR APPROACH',
-  headingLead: 'A clear path from',
-  headingAccent: 'idea to launch.',
-  steps: [
-    {
-      number: '01',
-      title: 'Discover',
-      description:
-        'We learn about your business, audience and what you want your website to achieve.',
-    },
-    {
-      number: '02',
-      title: 'Plan the scope',
-      description:
-        'We agree the pages, features and content needed, and share a suitable scope and quotation.',
-    },
-    {
-      number: '03',
-      title: 'Design',
-      description:
-        'We shape the look and structure of the website so it reflects your brand.',
-    },
-    {
-      number: '04',
-      title: 'Develop',
-      description:
-        'Our in-house team builds the website, and any connected features you have chosen.',
-    },
-    {
-      number: '05',
-      title: 'Review',
-      description:
-        'You review the work with us and we refine it together before going live.',
-    },
-    {
-      number: '06',
-      title: 'Launch',
-      description:
-        'We help take the website live, with domain, hosting and business email if you need them.',
-    },
-  ],
-  noteLead: 'Timelines and pricing are tailored.',
-  noteBody:
-    'We confirm them in writing after we understand your requirements. Nothing is fixed until you have seen the scope.',
-};
-
-export const WHY_US_CONTENT = {
-  label: '05 · WHY REACH US SOLUTIONS',
-  headingLead: 'Why businesses',
-  headingAccent: 'choose us.',
-  panelLabel: 'OUR STRENGTHS',
-  strengths: [
-    { number: '01', label: '10+ years of industry experience' },
-    { number: '02', label: 'End-to-end digital solutions under one roof' },
-    { number: '03', label: 'Experienced in-house team' },
-    { number: '04', label: 'Scalable solutions for growing businesses' },
-  ],
-};
-
-export const NEXT_STEPS_CONTENT = {
-  label: '06 · NEXT STEPS',
-  steps: [
-    {
-      number: '01',
-      title: 'Tell us about your business.',
-      description:
-        'Share your requirements: a new website, a redesign, online selling or anything else.',
-    },
-    {
-      number: '02',
-      title: 'Receive a suitable scope & quotation.',
-      description: 'We prepare it around what you actually need.',
-    },
-    {
-      number: '03',
-      title: 'Decide at your own pace.',
-      description: 'Review it, ask questions and let us know how you would like to proceed.',
-    },
-  ],
-  note:
-    'Pricing is not included in this document. The scope and quotation are discussed after we understand your requirements.',
-};
-
-export const CONTACT_CONTENT = {
-  label: '07 · CONTACT',
-  headingLead: "Let's build something",
-  headingAccent: 'great together.',
-  formSubtitle:
-    'Tell us a little about your business and what you are looking for. Our team will understand your requirements and discuss a suitable solution.',
-  pdfContactLine:
-    'Talk to our team about your website. We are happy to answer questions and discuss what would suit your business.',
-  serviceOptions: [
-    'New Website Development',
-    'Existing Website Redesign',
-    'E-Commerce Website',
-    'Custom Software Development',
-    'SEO',
-    'Social Media Marketing',
-    'Google & Meta Ads',
-    'Branding & Creative Design',
-    'Content Creation & Video Marketing',
-    'Personal Branding',
-    'Domain, Hosting & Business Email',
-    'Multiple Services',
-    'Other',
-  ],
-  budgetOptions: [
-    'Not yet decided',
-    'Under ₹25,000',
-    '₹25,000 – ₹50,000',
-    '₹50,000 – ₹1,00,000',
-    '₹1,00,000 – ₹3,00,000',
-    'Above ₹3,00,000',
-  ],
+export const PAGE_02_COPY = {
+  heading: 'Your Selected Solutions.',
+  subtext:
+    'Explore the services you have selected, understand what they include and review the applicable pricing.',
+  formHeading: 'Share Your Requirements.',
+  formSubtext:
+    'Tell us a little about your business so our team can confirm the scope and prepare your formal quotation.',
   timelineOptions: [
     'Immediately',
     'Within 1 month',
@@ -282,3 +51,342 @@ export const CONTACT_CONTENT = {
     'Just exploring options',
   ],
 };
+
+export const SERVICE_ICONS = {
+  website: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 20h10M12 18v2"/></svg>`,
+  software: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 9 4 12 8 15"/><polyline points="16 9 20 12 16 15"/><line x1="13" y1="7" x2="11" y2="17"/></svg>`,
+  ecommerce: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 10.6a2 2 0 0 0 2 1.4h7.8a2 2 0 0 0 2-1.6L21 8H6"/></svg>`,
+  seo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M7.5 12l2-2 2 1.5 2.5-3"/></svg>`,
+  social: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 13.2l7.4 3.6M15.7 7.2L8.3 10.8"/></svg>`,
+  ads: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/><path d="M4 6l6-2 6 4 4-3"/></svg>`,
+  branding: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8-4.3-4.1 5.9-.9L12 3z"/></svg>`,
+  content: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>`,
+  personal: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>`,
+  hosting: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>`,
+};
+
+export function formatINR(amount) {
+  return `₹${Number(amount).toLocaleString('en-IN')}`;
+}
+
+export function formatPdfINR(amount) {
+  return `Rs. ${Number(amount).toLocaleString('en-IN')}`;
+}
+
+export function formatRangeINR(min, max, suffix = '') {
+  if (min === max) return `${formatINR(min)}${suffix}`;
+  return `${formatINR(min)}–${formatINR(max)}${suffix}`;
+}
+
+export function formatPdfRangeINR(min, max, suffix = '') {
+  if (min === max) return `${formatPdfINR(min)}${suffix}`;
+  return `${formatPdfINR(min)} - ${formatPdfINR(max)}${suffix}`;
+}
+
+/**
+ * Pricing types:
+ * - 'range': active updated price range (minAmount..maxAmount), one_time or monthly.
+ * - 'packages': selectable tiers with fixed initial + monthly fee (Custom Software).
+ * - 'options': multi-select sub-service options, each with active minAmount..maxAmount.
+ * - 'unpublished': custom quotation wording without inventing any figure.
+ */
+export const SERVICES = [
+  {
+    id: 'website-design',
+    number: '01',
+    name: 'Website Design & Development',
+    category: 'Build · Your Foundation',
+    icon: SERVICE_ICONS.website,
+    description:
+      'A clear, responsive business website shaped around your brand and built to make it easy for customers, partners and suppliers to find you, understand what you offer, and enquire.',
+    deliverables: [
+      'Custom look and page structure aligned to your brand',
+      'Responsive design across desktop, tablet and mobile devices',
+      'Five-page core structure with basic SEO, speed and mobile checks',
+      'In-house development with review and refinement before launch',
+      'Go-live support with domain, hosting and business email if needed',
+    ],
+    pricing: {
+      type: 'range',
+      cadence: 'one_time',
+      billingLabel: 'One-time',
+      minAmount: 15000,
+      maxAmount: 18000,
+      unitText: 'one-time (Five-page Website)',
+      displayText: '₹15,000–₹18,000',
+      pdfText: 'Rs. 15,000 - Rs. 18,000 one-time (Five-page Website)',
+      scopeNote: 'Includes basic SEO, speed and mobile checks.',
+    },
+  },
+  {
+    id: 'custom-software',
+    number: '02',
+    name: 'Custom Software Development',
+    category: 'Build · Your Foundation',
+    icon: SERVICE_ICONS.software,
+    description:
+      'Software tailored to the way your business works — helping streamline workflows, operations and connected features as your organisation grows.',
+    deliverables: [
+      'Discovery and workflow planning around your business process',
+      'In-house architecture, development and testing',
+      'Connected features selected for your chosen package tier',
+      'Review and refinement cycles prior to rollout',
+      'Ongoing monthly support aligned to your selected package',
+    ],
+    pricing: {
+      type: 'packages',
+      billingLabel: 'Initial fee + Monthly',
+      taxNote: 'Prices before GST.',
+      defaultPackageId: 'starter',
+      packages: [
+        {
+          id: 'starter',
+          name: 'Starter',
+          initialAmount: 39000,
+          monthlyAmount: 3700,
+          initialText: '₹39,000',
+          monthlyText: '₹3,700/month',
+          pdfText: 'Starter - Rs. 39,000 initial price + Rs. 3,700/month (before GST)',
+        },
+        {
+          id: 'growth',
+          name: 'Growth',
+          initialAmount: 67000,
+          monthlyAmount: 5100,
+          initialText: '₹67,000',
+          monthlyText: '₹5,100/month',
+          pdfText: 'Growth - Rs. 67,000 initial price + Rs. 5,100/month (before GST)',
+        },
+        {
+          id: 'complete-business-os',
+          name: 'Complete Business OS',
+          initialAmount: 97000,
+          monthlyAmount: 7300,
+          initialText: '₹97,000',
+          monthlyText: '₹7,300/month',
+          pdfText: 'Complete Business OS - Rs. 97,000 initial price + Rs. 7,300/month (before GST)',
+        },
+      ],
+    },
+  },
+  {
+    id: 'ecommerce',
+    number: '03',
+    name: 'E-Commerce Solutions',
+    category: 'Build · Your Foundation',
+    icon: SERVICE_ICONS.ecommerce,
+    description:
+      'Online selling solutions built to present your products clearly and support customers from browsing through checkout as your business develops.',
+    deliverables: [
+      'Product catalogue and store structure tailored to your range',
+      'Responsive storefront experience across mobile and desktop',
+      'Storefront, cart and checkout workflow planning',
+      'Connected features scoped around your operational needs',
+      'Review, refinement and launch preparation',
+    ],
+    pricing: {
+      type: 'unpublished',
+      statusLabel: 'Not published',
+      billingLabel: 'Custom quotation',
+      displayText:
+        'Pricing based on your product catalogue, required features and business objectives. A tailored scope and quotation are provided after understanding your requirements.',
+    },
+  },
+  {
+    id: 'seo',
+    number: '04',
+    name: 'Search Engine Optimization (SEO)',
+    category: 'Get Found · And Grow',
+    icon: SERVICE_ICONS.seo,
+    description:
+      'Search optimization designed to help customers, partners and suppliers discover your business online when searching for what you offer.',
+    deliverables: [
+      'Understanding your target market and local search objectives',
+      'Defined local SEO scope tailored to your website and industry',
+      'Structured recommendations from our in-house strategy team',
+    ],
+    pricing: {
+      type: 'range',
+      cadence: 'monthly',
+      billingLabel: 'Monthly',
+      minAmount: 8000,
+      maxAmount: 10000,
+      unitText: 'per month',
+      displayText: '₹8,000–₹10,000/month',
+      pdfText: 'Rs. 8,000 - Rs. 10,000/month',
+      scopeNote: 'Priced for a defined local SEO scope.',
+    },
+  },
+  {
+    id: 'social-media',
+    number: '05',
+    name: 'Social Media Marketing',
+    category: 'Get Found · And Grow',
+    icon: SERVICE_ICONS.social,
+    description:
+      'Digital marketing focused on strengthening your brand visibility and engaging the right audience across relevant social channels.',
+    deliverables: [
+      'Channel and audience alignment around your business goals',
+      'Content calendar, research and monthly insights',
+      'Creative direction and coordination from our in-house team',
+    ],
+    pricing: {
+      type: 'range',
+      cadence: 'monthly',
+      billingLabel: 'Monthly',
+      minAmount: 19500,
+      maxAmount: 22000,
+      unitText: 'per month',
+      displayText: '₹19,500–₹22,000/month',
+      pdfText: 'Rs. 19,500 - Rs. 22,000/month',
+      scopeNote: 'Includes content calendar, research and monthly insights.',
+    },
+  },
+  {
+    id: 'performance-marketing',
+    number: '06',
+    name: 'Performance Marketing (Google & Meta Ads)',
+    category: 'Get Found · And Grow',
+    icon: SERVICE_ICONS.ads,
+    description:
+      'Paid digital campaigns across Google and Meta structured to help the right people find your business and point them to your owned online presence.',
+    deliverables: [
+      'Campaign objective and audience planning',
+      'Meta Ads: creative and audience testing, lead reporting',
+      'Google Ads: search-term optimization and conversion tracking work',
+    ],
+    pricing: {
+      type: 'options',
+      selectHint: 'Choose Meta Ads, Google Ads, or both',
+      defaultSelectedOptionIds: ['meta-ads', 'google-ads'],
+      options: [
+        {
+          id: 'meta-ads',
+          name: 'Meta Ads Management',
+          cadence: 'monthly',
+          minAmount: 10000,
+          maxAmount: 12000,
+          displayText: '₹10,000–₹12,000/month',
+          pdfText: 'Rs. 10,000 - Rs. 12,000/month',
+          scopeNote: 'Covers creative and audience testing, lead reporting.',
+        },
+        {
+          id: 'google-ads',
+          name: 'Google Ads Management',
+          cadence: 'monthly',
+          minAmount: 10000,
+          maxAmount: 12000,
+          displayText: '₹10,000–₹12,000/month',
+          pdfText: 'Rs. 10,000 - Rs. 12,000/month',
+          scopeNote: 'Includes search-term and conversion tracking work.',
+        },
+      ],
+      note: 'Management fee only — advertising spend is billed separately based on your campaign budget.',
+    },
+  },
+  {
+    id: 'branding-design',
+    number: '07',
+    name: 'Branding & Creative Design',
+    category: 'Brand · And Content',
+    icon: SERVICE_ICONS.branding,
+    description:
+      'Branding and creative execution that present your business with care, consistency and professionalism across digital and customer touchpoints.',
+    deliverables: [
+      'Visual presentation aligned to your business identity',
+      'Consistent design language shaped by our in-house creative team',
+      'Asset scope confirmed before work begins',
+    ],
+    pricing: {
+      type: 'unpublished',
+      statusLabel: 'Not published',
+      billingLabel: 'Custom quotation',
+      displayText:
+        'Pricing based on scope and requirements. A tailored quotation is shared after understanding your branding and design deliverables.',
+    },
+  },
+  {
+    id: 'content-video',
+    number: '08',
+    name: 'Content Creation & Video Marketing',
+    category: 'Brand · And Content',
+    icon: SERVICE_ICONS.content,
+    description:
+      'Purposeful content and video editing that communicate what your business offers clearly and support your digital marketing presence.',
+    deliverables: [
+      'Creative content planning around your audience and message',
+      'Monthly 12 Reel Editing Pack or per-reel editing option',
+      'Editing hours and revision workload scoped transparently',
+    ],
+    pricing: {
+      type: 'options',
+      selectHint: 'Choose the reel editing option you need',
+      defaultSelectedOptionIds: ['reel-pack-12'],
+      options: [
+        {
+          id: 'reel-pack-12',
+          name: '12 Reel Editing Pack',
+          cadence: 'monthly',
+          minAmount: 24000,
+          maxAmount: 26000,
+          displayText: '₹24,000–₹26,000/month',
+          pdfText: 'Rs. 24,000 - Rs. 26,000/month',
+          scopeNote: 'Reflects editing hours and revision workload.',
+        },
+        {
+          id: 'single-reel',
+          name: 'Single Reel Editing',
+          cadence: 'one_time',
+          minAmount: 1800,
+          maxAmount: 2000,
+          displayText: '₹1,800–₹2,000',
+          pdfText: 'Rs. 1,800 - Rs. 2,000',
+          scopeNote: 'Per-reel rate aligned with the pack price.',
+        },
+      ],
+      note: 'Final rate within the range depends on footage complexity, turnaround and revision scope.',
+    },
+  },
+  {
+    id: 'personal-branding',
+    number: '09',
+    name: 'Personal Branding Strategy',
+    category: 'Brand · And Content',
+    icon: SERVICE_ICONS.personal,
+    description:
+      'Strategic positioning to help founders, professionals and business leaders build a credible and recognisable presence online.',
+    deliverables: [
+      'Discovery around your positioning, audience and goals',
+      'Structured strategy developed by our in-house team',
+      'Ongoing execution options discussed after scoping',
+    ],
+    pricing: {
+      type: 'unpublished',
+      statusLabel: 'Not published',
+      billingLabel: 'Custom quotation',
+      displayText:
+        'Pricing based on scope and requirements. A tailored quotation is shared after understanding your goals and preferred channels.',
+    },
+  },
+  {
+    id: 'hosting-domain-email',
+    number: '10',
+    name: 'Web Hosting, Domain & Business Email Solutions',
+    category: 'Online · Essentials',
+    icon: SERVICE_ICONS.hosting,
+    description:
+      'The foundation to own your online presence — putting your domain, reliable hosting and professional business email directly in your hands.',
+    deliverables: [
+      'Domain guidance and setup under your brand',
+      'Hosting support matched to your website or software needs',
+      'Professional business email configuration and launch support',
+    ],
+    pricing: {
+      type: 'unpublished',
+      statusLabel: 'Not published',
+      billingLabel: 'Custom quotation',
+      displayText:
+        'Pricing based on scope and requirements. A tailored quotation is shared once domain, hosting capacity and mailbox counts are confirmed.',
+    },
+  },
+];

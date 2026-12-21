@@ -1,31 +1,33 @@
-# Reach Us Solutions — Interactive Website Development Proposal
+# Reach Us Solutions — Interactive Two-Page Digital Service Proposal
 
-Responsive, interactive proposal website built from the original 7-page `Reach_Us_Solutions_Website_Development_Proposal.pdf` with the official Reach Us brand palette and extracted transparent logos.
+Guided two-page interactive digital proposal built with the official Reach Us brand palette and extracted transparent logos.
 
-## Structure
+## Experience Flow
 
-- `index.html` — Semantic HTML5 layout covering all 7 PDF sections, interactive enquiry form, and SEO/Open Graph metadata.
-- `css/styles.css` — Design tokens extracted directly from the PDF (`#0b0b0b`, `#15120d`, `#231f20`, `#6b6560`, `#b8913f`, `#e8d9be`, `#f6f0e4`, `#ffffff`), responsive breakpoints, animations, and `prefers-reduced-motion` support.
-- `js/proposal-data.js` — Single source of truth containing the proposal content verbatim from the PDF.
-- `js/components.js` — Modular renderers and interactions for pillars, timelines, filterable services, strengths, next steps, and form options.
-- `js/download.js` — Cross-device download handler serving the genuine 7-page PDF (`assets/Reach_Us_Solutions_Website_Development_Proposal.pdf`).
-- `js/form.js` — Client-side validation, conditional existing-website URL input, duplicate-submission guard, and backend integration point.
-- `js/main.js` — Scroll spy, sticky navigation, reading progress rail, mobile drawer, timeline progress, and reveal animations.
-- `assets/Reach_Us_Solutions_Website_Development_Proposal.pdf` — Original 7-page proposal PDF used for downloads.
-- `assets/logo-light.png` & `assets/logo-dark.png` — Official logos extracted directly from the PDF.
+- **Minimal Two-Step Header** — Reach Us Business Hub logo, `REACH US SOLUTIONS · DIGITAL GROWTH DIVISION`, and two-step progress indicator (`01 Select Services` → `02 Your Proposal`).
+- **Page 01 — Introduction & Service Selection** — Short company introduction followed by multi-select service cards for all 10 services, persisted live count, clear-all control, and sticky `Continue to Proposal →` bar.
+- **Page 02 — Personalized Proposal** — Dynamically renders **only** the selected services with deliverables, exact supplied pricing, selectable Custom Software packages, live quotation summary, requirement collection form, and genuine **Personalised PDF Download** (`%PDF-1.4`).
+
+## Project Files
+
+- `index.html` — Two-page semantic HTML layout.
+- `css/styles.css` — Refined obsidian, metallic gold, warm ivory, and charcoal design system.
+- `js/proposal-data.js` — Centralized service copy, SVG icons, and pricing data (**single edit point for services 03–10 once pricing is supplied**).
+- `js/pdf-generator.js` — Zero-dependency pure-JS A4 PDF generator (`%PDF-1.4`) containing only selected services and pricing notes.
+- `js/download.js` — Downloader for the original 7-page brochure PDF (`assets/Reach_Us_Solutions_Website_Development_Proposal.pdf`).
+- `js/form.js` — Validated requirement form synced with selected services; configure `FORM_CONFIG.endpoint` to connect a live backend.
+- `js/main.js` — Two-page navigation, `localStorage` persistence, package selector, and quotation summary calculator.
+
+## Pricing Data Note
+
+- **01. Website Design & Development** — Published: `₹12,500 one-time (Five-page Website)` and separate Proposed range: `₹15,000–₹18,000` (never summed together).
+- **02. Custom Software Development** — Selectable packages (`Starter`: `₹39,000` + `₹3,700/month`, `Growth`: `₹67,000` + `₹5,100/month`, `Complete Business OS`: `₹97,000` + `₹7,300/month`) with `Prices before GST.`
+- **03–10** — Displayed as `Not published` / custom quotation because pricing for these items was not included in the truncated specification. Add their pricing cleanly inside `js/proposal-data.js`.
 
 ## Running Locally
-
-Because ES modules are used, serve the folder over HTTP:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then open `http://localhost:8080`.
-
-## Connecting the Enquiry Form Backend
-
-No backend endpoint exists in this project yet. To connect live submissions to your enquiry-handling system (custom API, CRM webhook, Formspree, serverless function, etc.), set `FORM_CONFIG.endpoint` in `js/form.js` to an HTTPS URL that accepts `POST` JSON requests and returns HTTP `2xx`.
-
-When `FORM_CONFIG.endpoint` is empty, the form validates all fields and honestly displays a ready-to-send summary with one-click **Send via Email** (`info@reachusbusinesshub.com`) and **Copy Requirements Summary** actions rather than simulating a server submission.
+Open `http://127.0.0.1:8080/`.
