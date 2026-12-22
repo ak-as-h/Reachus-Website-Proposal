@@ -74,6 +74,7 @@ export function getFormClientSnapshot() {
     timeline: String(fd.get('timeline') || ''),
     requirements: String(fd.get('requirements') || '').trim(),
     consentAccepted: fd.get('consentAccepted') === 'on',
+    whatsappConsentAccepted: fd.get('whatsappConsentAccepted') === 'on',
   };
 }
 
@@ -92,10 +93,16 @@ function formatSummaryText(payload) {
     lines.push(`- ${s}`);
   }
   if (payload.summary.oneTimeMax > 0) {
-    lines.push(`Estimated One-Time: ${formatRangeINR(payload.summary.oneTimeMin, payload.summary.oneTimeMax)}`);
+    const suffix = payload.summary.oneTimeIsOnwards ? ' onwards' : '';
+    lines.push(`Estimated One-Time: ${formatRangeINR(payload.summary.oneTimeMin, payload.summary.oneTimeMax, suffix)}`);
   }
   if (payload.summary.monthlyMax > 0) {
-    lines.push(`Estimated Monthly: ${formatRangeINR(payload.summary.monthlyMin, payload.summary.monthlyMax, '/month')}`);
+    const mSuffix = payload.summary.monthlyIsOnwards ? '/month onwards' : '/month';
+    lines.push(`Estimated Monthly: ${formatRangeINR(payload.summary.monthlyMin, payload.summary.monthlyMax, mSuffix)}`);
+  }
+  if (payload.summary.yearlyMax > 0) {
+    const ySuffix = payload.summary.yearlyIsOnwards ? '/year onwards' : '/year';
+    lines.push(`Estimated Yearly: ${formatRangeINR(payload.summary.yearlyMin, payload.summary.yearlyMax, ySuffix)}`);
   }
   if (payload.summary.hasGstNote) {
     lines.push('Note: Custom Software prices before GST.');
@@ -106,6 +113,13 @@ function formatSummaryText(payload) {
   if (payload.timeline) lines.push(`Expected Timeline: ${payload.timeline}`);
   if (payload.requirements) lines.push('', 'Requirements:', payload.requirements);
   lines.push('', `Privacy & Contact Consent: Accepted (${payload.consentTimestamp || payload.submittedAt})`);
+  lines.push(
+    `WhatsApp Messages Consent: ${
+      payload.whatsappConsentAccepted
+        ? `Opted in (${payload.consentTimestamp || payload.submittedAt})`
+        : 'Not opted in'
+    }`
+  );
   return lines.join('\n');
 }
 
@@ -189,10 +203,15 @@ export function initProposalForm(getProposalContext) {
       ...snapshot,
       selectedServices: ctx.selectedServices.map((s) => {
         if (s.pricing.type === 'packages') {
-          const pkg =
-            s.pricing.packages.find((p) => p.id === ctx.selectedPackageId) ||
-            s.pricing.packages[0];
-          return `${s.name} — ${pkg.name} (${pkg.initialText} initial + ${pkg.monthlyText}, before GST)`;
+          const pkgId = ctx.selectedPackageByService?.[s.id] || s.pricing.defaultPackageId;
+          const pkg = s.pricing.packages.find((p) => p.id === pkgId) || s.pricing.packages[0];
+          const detail =
+            pkg.initialAmount > 0 && pkg.monthlyAmount > 0
+              ? `${pkg.initialText} initial + ${pkg.monthlyText}${s.pricing.taxNote ? ', before GST' : ''}`
+              : pkg.isOnwards
+              ? `${pkg.initialText} onwards`
+              : pkg.initialText;
+          return `${s.name} — ${pkg.name} (${detail})`;
         }
         if (s.pricing.type === 'range') {
           return `${s.name} (${s.pricing.displayText})`;
@@ -206,6 +225,7 @@ export function initProposalForm(getProposalContext) {
       }),
       summary: ctx.summary,
       consentAccepted: true,
+      whatsappConsentAccepted: snapshot.whatsappConsentAccepted,
       consentTimestamp: new Date().toISOString(),
       submittedAt: new Date().toISOString(),
       source: 'reachus-two-page-proposal',

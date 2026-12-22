@@ -239,7 +239,7 @@ class PdfDocBuilder {
 
 export function generatePersonalisedProposalPdf({
   selectedServices,
-  selectedPackageId,
+  selectedPackageByService = {},
   selectedOptionsByService = {},
   summary,
   clientInfo = {},
@@ -306,8 +306,9 @@ export function generatePersonalisedProposalPdf({
         pricingLines.push({ label: '', value: service.pricing.scopeNote, note: true });
       }
     } else if (service.pricing.type === 'packages') {
+      const pkgId = selectedPackageByService[service.id] || service.pricing.defaultPackageId;
       const chosen =
-        service.pricing.packages.find((p) => p.id === selectedPackageId) ||
+        service.pricing.packages.find((p) => p.id === pkgId) ||
         service.pricing.packages[0];
       pricingLines.push({
         label: 'Selected package',
@@ -318,7 +319,13 @@ export function generatePersonalisedProposalPdf({
         label: 'Other available tiers',
         value: service.pricing.packages
           .filter((p) => p.id !== chosen.id)
-          .map((p) => `${p.name} (${formatPdfINR(p.initialAmount)} + ${formatPdfINR(p.monthlyAmount)}/mo)`)
+          .map((p) =>
+            p.initialAmount > 0 && p.monthlyAmount > 0
+              ? `${p.name} (${formatPdfINR(p.initialAmount)} + ${formatPdfINR(p.monthlyAmount)}/mo)`
+              : p.initialAmount === 0 && p.monthlyAmount > 0
+              ? `${p.name} (${formatPdfINR(p.monthlyAmount)}/month)`
+              : `${p.name} (${formatPdfINR(p.initialAmount)}${p.isOnwards ? ' onwards' : ''})`
+          )
           .join('  |  '),
         note: true,
       });
@@ -413,16 +420,26 @@ export function generatePersonalisedProposalPdf({
   // Investment Summary Box
   const sumLines = [];
   if (summary.oneTimeMax > 0) {
+    const suffix = summary.oneTimeIsOnwards ? ' onwards' : '';
     sumLines.push({
       label: 'Estimated One-Time',
-      value: formatPdfRangeINR(summary.oneTimeMin, summary.oneTimeMax),
+      value: formatPdfRangeINR(summary.oneTimeMin, summary.oneTimeMax, suffix),
       bold: true,
     });
   }
   if (summary.monthlyMax > 0) {
+    const mSuffix = summary.monthlyIsOnwards ? '/month onwards' : '/month';
     sumLines.push({
       label: 'Estimated Monthly',
-      value: formatPdfRangeINR(summary.monthlyMin, summary.monthlyMax, '/month'),
+      value: formatPdfRangeINR(summary.monthlyMin, summary.monthlyMax, mSuffix),
+      bold: true,
+    });
+  }
+  if (summary.yearlyMax > 0) {
+    const ySuffix = summary.yearlyIsOnwards ? '/year onwards' : '/year';
+    sumLines.push({
+      label: 'Estimated Yearly',
+      value: formatPdfRangeINR(summary.yearlyMin, summary.yearlyMax, ySuffix),
       bold: true,
     });
   }

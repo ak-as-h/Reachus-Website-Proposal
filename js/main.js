@@ -2,15 +2,21 @@ import { SERVICES, formatRangeINR } from './proposal-data.js';
 import { initProposalForm, getFormClientSnapshot } from './form.js';
 import { triggerPersonalisedPdfDownload } from './pdf-generator.js';
 
-const STORAGE_KEY = 'reachus_proposal_selection_v3';
+const STORAGE_KEY = 'reachus_proposal_selection_v6';
 
 const state = {
   currentPage: 'select',
   selectedIds: [],
-  selectedSoftwarePackageId: 'starter',
+  selectedPackageByService: {
+    'custom-software': 'starter',
+    ecommerce: 'starter-online-store',
+    'personal-branding': 'pb-consultation',
+  },
   selectedOptionsByService: {
     'performance-marketing': ['meta-ads', 'google-ads'],
+    'branding-design': ['logo-design'],
     'content-video': ['reel-pack-12'],
+    'hosting-domain-email': ['domain-hosting-bundle'],
   },
 };
 
@@ -23,8 +29,14 @@ function loadPersistedState() {
     if (Array.isArray(parsed.selectedIds)) {
       state.selectedIds = parsed.selectedIds.filter((id) => validIds.has(id));
     }
-    if (typeof parsed.selectedSoftwarePackageId === 'string') {
-      state.selectedSoftwarePackageId = parsed.selectedSoftwarePackageId;
+    if (parsed.selectedPackageByService && typeof parsed.selectedPackageByService === 'object') {
+      for (const service of SERVICES) {
+        if (service.pricing.type !== 'packages') continue;
+        const savedPkg = parsed.selectedPackageByService[service.id];
+        if (service.pricing.packages.some((p) => p.id === savedPkg)) {
+          state.selectedPackageByService[service.id] = savedPkg;
+        }
+      }
     }
     if (parsed.selectedOptionsByService && typeof parsed.selectedOptionsByService === 'object') {
       for (const service of SERVICES) {
@@ -48,13 +60,18 @@ function persistState() {
       STORAGE_KEY,
       JSON.stringify({
         selectedIds: state.selectedIds,
-        selectedSoftwarePackageId: state.selectedSoftwarePackageId,
+        selectedPackageByService: state.selectedPackageByService,
         selectedOptionsByService: state.selectedOptionsByService,
       })
     );
   } catch {
     // ignore storage errors
   }
+}
+
+function getChosenPackage(service) {
+  const pkgId = state.selectedPackageByService[service.id] || service.pricing.defaultPackageId;
+  return service.pricing.packages.find((p) => p.id === pkgId) || service.pricing.packages[0];
 }
 
 function getSelectedServices() {
@@ -76,36 +93,49 @@ function computeSummary(selectedServices) {
   let oneTimeMax = 0;
   let monthlyMin = 0;
   let monthlyMax = 0;
+  let yearlyMin = 0;
+  let yearlyMax = 0;
   let unpublishedCount = 0;
   let hasGstNote = false;
+  let oneTimeIsOnwards = false;
+  let monthlyIsOnwards = false;
+  let yearlyIsOnwards = false;
 
   for (const service of selectedServices) {
     if (service.pricing.type === 'range') {
       if (service.pricing.cadence === 'monthly') {
         monthlyMin += service.pricing.minAmount;
         monthlyMax += service.pricing.maxAmount;
+      } else if (service.pricing.cadence === 'yearly') {
+        yearlyMin += service.pricing.minAmount;
+        yearlyMax += service.pricing.maxAmount;
       } else {
         oneTimeMin += service.pricing.minAmount;
         oneTimeMax += service.pricing.maxAmount;
       }
     } else if (service.pricing.type === 'packages') {
-      const pkg =
-        service.pricing.packages.find((p) => p.id === state.selectedSoftwarePackageId) ||
-        service.pricing.packages[0];
+      const pkg = getChosenPackage(service);
       oneTimeMin += pkg.initialAmount;
       oneTimeMax += pkg.initialAmount;
-      monthlyMin += pkg.monthlyAmount;
-      monthlyMax += pkg.monthlyAmount;
-      hasGstNote = true;
+      if (pkg.isOnwards) oneTimeIsOnwards = true;
+      monthlyMin += pkg.monthlyAmount || 0;
+      monthlyMax += pkg.monthlyAmount || 0;
+      if (service.pricing.taxNote) hasGstNote = true;
     } else if (service.pricing.type === 'options') {
       const chosen = getChosenOptions(service);
       for (const opt of chosen) {
         if (opt.cadence === 'monthly') {
           monthlyMin += opt.minAmount;
           monthlyMax += opt.maxAmount;
+          if (opt.isOnwards) monthlyIsOnwards = true;
+        } else if (opt.cadence === 'yearly') {
+          yearlyMin += opt.minAmount;
+          yearlyMax += opt.maxAmount;
+          if (opt.isOnwards) yearlyIsOnwards = true;
         } else {
           oneTimeMin += opt.minAmount;
           oneTimeMax += opt.maxAmount;
+          if (opt.isOnwards) oneTimeIsOnwards = true;
         }
       }
     } else {
@@ -118,8 +148,13 @@ function computeSummary(selectedServices) {
     oneTimeMax,
     monthlyMin,
     monthlyMax,
+    yearlyMin,
+    yearlyMax,
     unpublishedCount,
     hasGstNote,
+    oneTimeIsOnwards,
+    monthlyIsOnwards,
+    yearlyIsOnwards,
   };
 }
 
@@ -295,13 +330,15 @@ function renderProposalPage() {
     });
   });
 
-  // Bind Custom Software package selector buttons
-  listEl.querySelectorAll('[data-package-id]').forEach((btn) => {
+  // Bind per-service package selector buttons
+  listEl.querySelectorAll('[data-package-service]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.selectedSoftwarePackageId = btn.getAttribute('data-package-id');
+      const serviceId = btn.getAttribute('data-package-service');
+      const pkgId = btn.getAttribute('data-package-id');
+      state.selectedPackageByService[serviceId] = pkgId;
       persistState();
-      listEl.querySelectorAll('[data-package-id]').forEach((b) => {
-        const active = b.getAttribute('data-package-id') === state.selectedSoftwarePackageId;
+      listEl.querySelectorAll(`[data-package-service="${serviceId}"]`).forEach((b) => {
+        const active = b.getAttribute('data-package-id') === pkgId;
         b.classList.toggle('is-selected', active);
         b.setAttribute('aria-pressed', String(active));
       });
@@ -358,19 +395,23 @@ function renderServicePricingBlock(service) {
   }
 
   if (pricing.type === 'packages') {
+    const selectedPkg = getChosenPackage(service);
+    const gridClass = pricing.packages.length === 4 ? 'packages-grid packages-grid--2' : 'packages-grid';
     return `
       <div class="packages-head">
         <span class="detail-card__subhead">SELECT A PACKAGE</span>
-        <span class="tax-pill">${pricing.taxNote}</span>
+        ${pricing.taxNote ? `<span class="tax-pill">${pricing.taxNote}</span>` : ''}
       </div>
-      <div class="packages-grid" role="group" aria-label="Custom Software Development packages">
+      <div class="${gridClass}" role="group" aria-label="${service.name} packages">
         ${pricing.packages
         .map((pkg) => {
-          const active = pkg.id === state.selectedSoftwarePackageId;
+          const active = pkg.id === selectedPkg.id;
+          const isHybrid = pkg.initialAmount > 0 && pkg.monthlyAmount > 0;
           return `
               <button
                 type="button"
                 class="package-card ${active ? 'is-selected' : ''}"
+                data-package-service="${service.id}"
                 data-package-id="${pkg.id}"
                 aria-pressed="${active}"
               >
@@ -380,15 +421,15 @@ function renderServicePricingBlock(service) {
                 </div>
                 <div class="package-card__price">
                   <strong>${pkg.initialText}</strong>
-                  <span>initial price</span>
+                  <span>${isHybrid ? 'initial price' : pkg.monthlyText}</span>
                 </div>
-                <div class="package-card__monthly">${pkg.monthlyText}</div>
+                ${isHybrid ? `<div class="package-card__monthly">${pkg.monthlyText}</div>` : ''}
               </button>
             `;
         })
         .join('')}
       </div>
-      <p class="pricing-clarifier">${pricing.taxNote}</p>
+      ${pricing.taxNote ? `<p class="pricing-clarifier">${pricing.taxNote}</p>` : ''}
     `;
   }
 
@@ -420,10 +461,10 @@ function renderServicePricingBlock(service) {
                   </span>
                 </div>
                 <div class="option-card__current">
-                  <span class="option-card__label">${opt.cadence === 'monthly' ? 'Monthly' : 'Per reel'}</span>
+                  <span class="option-card__label">${opt.label || (opt.cadence === 'monthly' ? 'Monthly' : 'One-time')}</span>
                   <strong>${opt.displayText}</strong>
                 </div>
-                <p class="option-card__scope">${opt.scopeNote}</p>
+                ${opt.scopeNote ? `<p class="option-card__scope">${opt.scopeNote}</p>` : ''}
               </button>
             `;
         })
@@ -460,9 +501,7 @@ function renderQuoteSummary() {
     const rows = [];
     for (const s of selected) {
       if (s.pricing.type === 'packages') {
-        const pkg =
-          s.pricing.packages.find((p) => p.id === state.selectedSoftwarePackageId) ||
-          s.pricing.packages[0];
+        const pkg = getChosenPackage(s);
         rows.push(`
           <li>
             <span class="quote-summary__name">${s.number}. ${s.name} (${pkg.name})</span>
@@ -491,18 +530,29 @@ function renderQuoteSummary() {
   if (totalsEl) {
     const rows = [];
     if (summary.oneTimeMax > 0) {
+      const suffix = summary.oneTimeIsOnwards ? ' onwards' : '';
       rows.push(`
         <div class="total-row">
           <span>Estimated One-Time</span>
-          <strong>${formatRangeINR(summary.oneTimeMin, summary.oneTimeMax)}</strong>
+          <strong>${formatRangeINR(summary.oneTimeMin, summary.oneTimeMax, suffix)}</strong>
         </div>
       `);
     }
     if (summary.monthlyMax > 0) {
+      const mSuffix = summary.monthlyIsOnwards ? '/mo onwards' : '/mo';
       rows.push(`
         <div class="total-row">
           <span>Estimated Monthly</span>
-          <strong>${formatRangeINR(summary.monthlyMin, summary.monthlyMax, '/mo')}</strong>
+          <strong>${formatRangeINR(summary.monthlyMin, summary.monthlyMax, mSuffix)}</strong>
+        </div>
+      `);
+    }
+    if (summary.yearlyMax > 0) {
+      const ySuffix = summary.yearlyIsOnwards ? '/yr onwards' : '/yr';
+      rows.push(`
+        <div class="total-row">
+          <span>Estimated Yearly</span>
+          <strong>${formatRangeINR(summary.yearlyMin, summary.yearlyMax, ySuffix)}</strong>
         </div>
       `);
     }
@@ -535,9 +585,7 @@ function renderFormSelectedPills() {
     .map((s) => {
       let extra = '';
       if (s.pricing.type === 'packages') {
-        const pkg =
-          s.pricing.packages.find((p) => p.id === state.selectedSoftwarePackageId) ||
-          s.pricing.packages[0];
+        const pkg = getChosenPackage(s);
         extra = ` · ${pkg.name}`;
       } else if (s.pricing.type === 'options') {
         extra = ` · ${getChosenOptions(s).map((o) => o.name).join(', ')}`;
@@ -617,7 +665,7 @@ function handlePersonalisedPdfDownload() {
     const clientInfo = getFormClientSnapshot();
     const filename = triggerPersonalisedPdfDownload({
       selectedServices,
-      selectedPackageId: state.selectedSoftwarePackageId,
+      selectedPackageByService: state.selectedPackageByService,
       selectedOptionsByService: state.selectedOptionsByService,
       summary,
       clientInfo,
@@ -636,7 +684,7 @@ function bootstrap() {
     const selectedServices = getSelectedServices();
     return {
       selectedServices,
-      selectedPackageId: state.selectedSoftwarePackageId,
+      selectedPackageByService: state.selectedPackageByService,
       selectedOptionsByService: state.selectedOptionsByService,
       summary: computeSummary(selectedServices),
       onDownloadPdf: handlePersonalisedPdfDownload,

@@ -1479,3 +1479,18 @@ body:has(#page-select.is-active) .proposal-footer {
 .text-gold {
   color: var(--gold);
 }
+
+.packages-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 680px) {
+  .packages-grid--2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.optional-tag {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
