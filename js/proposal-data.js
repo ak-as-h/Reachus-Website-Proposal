@@ -146,6 +146,7 @@ export const SERVICES = [
           monthlyAmount: 3700,
           initialText: '₹39,000',
           monthlyText: '₹3,700/month',
+          scopeNote: '1 tailored system built around your main workflow.',
           pdfText: 'Starter - Rs. 39,000 initial price + Rs. 3,700/month (before GST)',
         },
         {
@@ -155,6 +156,7 @@ export const SERVICES = [
           monthlyAmount: 5100,
           initialText: '₹67,000',
           monthlyText: '₹5,100/month',
+          scopeNote: '2–3 connected systems that work together seamlessly.',
           pdfText: 'Growth - Rs. 67,000 initial price + Rs. 5,100/month (before GST)',
         },
         {
@@ -164,6 +166,7 @@ export const SERVICES = [
           monthlyAmount: 7300,
           initialText: '₹97,000',
           monthlyText: '₹7,300/month',
+          scopeNote: 'A full connected set of systems built for your business.',
           pdfText: 'Complete Business OS - Rs. 97,000 initial price + Rs. 7,300/month (before GST)',
         },
       ],

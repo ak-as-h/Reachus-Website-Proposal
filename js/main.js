@@ -424,6 +424,7 @@ function renderServicePricingBlock(service) {
                   <span>${isHybrid ? 'initial price' : pkg.monthlyText}</span>
                 </div>
                 ${isHybrid ? `<div class="package-card__monthly">${pkg.monthlyText}</div>` : ''}
+                ${pkg.scopeNote ? `<p class="package-card__scope">${pkg.scopeNote}</p>` : ''}
               </button>
             `;
         })

@@ -850,6 +850,7 @@ a {
   color: var(--gold-deep);
 }
 
+.package-card__scope,
 .option-card__scope {
   margin: 0.35rem 0 0;
   font-size: 0.75rem;

@@ -315,6 +315,11 @@ export function generatePersonalisedProposalPdf({
         value: chosen.pdfText,
         bold: true,
       });
+      if (chosen.scopeNote) {
+        for (const wl of wrapText(chosen.scopeNote, 82)) {
+          pricingLines.push({ label: '', value: wl, note: true });
+        }
+      }
       pricingLines.push({
         label: 'Other available tiers',
         value: service.pricing.packages
