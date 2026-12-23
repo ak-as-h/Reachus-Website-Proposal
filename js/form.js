@@ -113,13 +113,7 @@ function formatSummaryText(payload) {
   if (payload.timeline) lines.push(`Expected Timeline: ${payload.timeline}`);
   if (payload.requirements) lines.push('', 'Requirements:', payload.requirements);
   lines.push('', `Privacy & Contact Consent: Accepted (${payload.consentTimestamp || payload.submittedAt})`);
-  lines.push(
-    `WhatsApp Messages Consent: ${
-      payload.whatsappConsentAccepted
-        ? `Opted in (${payload.consentTimestamp || payload.submittedAt})`
-        : 'Not opted in'
-    }`
-  );
+  lines.push(`WhatsApp Messages Consent: ${payload.whatsappConsentAccepted ? 'Accepted' : 'Not accepted'} (${payload.consentTimestamp || payload.submittedAt})`);
   return lines.join('\n');
 }
 
@@ -192,6 +186,9 @@ export function initProposalForm(getProposalContext) {
     if (!snapshot.consentAccepted) {
       mark('consentAccepted', 'Please accept the Privacy Policy and contact consent to continue.');
     }
+    if (!snapshot.whatsappConsentAccepted) {
+      mark('whatsappConsentAccepted', 'Please agree to receive WhatsApp messages regarding your enquiry to continue.');
+    }
 
     if (firstInvalid) {
       firstInvalid.focus();
@@ -225,7 +222,7 @@ export function initProposalForm(getProposalContext) {
       }),
       summary: ctx.summary,
       consentAccepted: true,
-      whatsappConsentAccepted: snapshot.whatsappConsentAccepted,
+      whatsappConsentAccepted: true,
       consentTimestamp: new Date().toISOString(),
       submittedAt: new Date().toISOString(),
       source: 'reachus-two-page-proposal',
