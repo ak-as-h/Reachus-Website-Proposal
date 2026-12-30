@@ -63,6 +63,7 @@ export const SERVICE_ICONS = {
   content: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>`,
   personal: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>`,
   hosting: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>`,
+  whatsapp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
 };
 
 export function formatINR(amount) {
@@ -592,6 +593,31 @@ export const SERVICES = [
         },
       ],
       note: 'Email subscription charges depend on the selected provider and number of mailboxes.',
+    },
+  },
+  {
+    id: 'whatsapp-automation',
+    number: '11',
+    name: 'WhatsApp Automation',
+    category: 'Online · Essentials',
+    icon: SERVICE_ICONS.whatsapp,
+    description:
+      'Automated WhatsApp messaging flows to respond to customer enquiries promptly, share updates, and streamline everyday communication.',
+    deliverables: [
+      'Workflow planning around your customer enquiry and follow-up flow',
+      'Automated replies, greeting messages and lead capture setup',
+      'Integration and testing aligned to your business requirements',
+    ],
+    pricing: {
+      type: 'range',
+      cadence: 'one_time',
+      billingLabel: 'One-time',
+      minAmount: 5000,
+      maxAmount: 12000,
+      unitText: 'depending on complexity',
+      displayText: '₹5,000–₹12,000',
+      pdfText: 'Rs. 5,000 - Rs. 12,000 (depending on complexity)',
+      scopeNote: 'Final scope and integrations confirmed before setup.',
     },
   },
 ];

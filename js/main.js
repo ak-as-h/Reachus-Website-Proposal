@@ -655,7 +655,7 @@ function goToPage(page, { pushHash = true } = {}) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function handlePersonalisedPdfDownload() {
+async function handlePersonalisedPdfDownload() {
   const selectedServices = getSelectedServices();
   if (!selectedServices.length) {
     showToast('Select at least one service to generate your PDF.');
@@ -664,7 +664,7 @@ function handlePersonalisedPdfDownload() {
   try {
     const summary = computeSummary(selectedServices);
     const clientInfo = getFormClientSnapshot();
-    const filename = triggerPersonalisedPdfDownload({
+    const filename = await triggerPersonalisedPdfDownload({
       selectedServices,
       selectedPackageByService: state.selectedPackageByService,
       selectedOptionsByService: state.selectedOptionsByService,
